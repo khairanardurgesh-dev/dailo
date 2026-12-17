@@ -24,7 +24,40 @@ export default function Product() {
             <p>Mesh-structured double-sided adhesive tape for lightweight household, office, craft and DIY applications.</p>
             <div style={{ margin: "16px 0" }}>
               <label>Quantity </label>
-              <input type="number" min={1} value={qty} onChange={(e) => setQty(Math.max(1, Number(e.target.value)))} style={{ width: 80, padding: 8 }} />
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <button
+                  type="button"
+                  disabled={qty <= 1}
+                  onClick={() => setQty(qty - 1)}
+                  style={{ width: 36, padding: 4 }}
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  min={1}
+                  max={10}
+                  value={qty}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    if (v === "") return;
+                    const n = Number(v);
+                    if (!isNaN(n)) setQty(Math.max(1, Math.min(10, n)));
+                  }}
+                  onBlur={() => {
+                    setQty(Math.max(1, Math.min(10, Number(qty || 1))));
+                  }}
+                  style={{ width: 60, padding: 8 }}
+                />
+                <button
+                  type="button"
+                  disabled={qty >= 10}
+                  onClick={() => setQty(qty + 1)}
+                  style={{ width: 36, padding: 4 }}
+                >
+                  +
+                </button>
+              </div>
             </div>
             <Link to={`/checkout?qty=${qty}`} className="btn">Buy Now</Link>
           </div>
